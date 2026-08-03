@@ -39,3 +39,30 @@ flowchart TB
 - O editor registra ajustes de forma reversível.
 - A exportação gera arquivos finais e preserva o primeiro original.
 
+## Stack técnica
+
+### Interface
+
+O frontend usa JavaScript, HTML5, CSS3 e React 19. O Vite organiza o desenvolvimento e a construção da interface, enquanto Fabric.js e Moveable apoiam a manipulação direta dos componentes visuais.
+
+### Backend local
+
+O backend roda em Node.js com módulos ESM e disponibiliza uma API limitada ao ambiente local. Ele coordena:
+
+- descoberta e catalogação de projetos válidos;
+- leitura e gravação controlada dos arquivos do projeto;
+- importação de HTML, pastas e arquivos compactados;
+- persistência de ajustes e histórico;
+- backup original único;
+- renderização e exportação;
+- abertura segura da pasta de origem.
+
+Busboy trata os uploads e fflate processa arquivos compactados. Nesta etapa, o próprio sistema de arquivos funciona como armazenamento: não há banco de dados remoto, contas de usuário ou sincronização em nuvem.
+
+### Renderização e validação
+
+Playwright executa o conteúdo no navegador usado como referência visual. Sharp processa imagens, e a suíte de qualidade combina o test runner do Node.js, Pixelmatch, Axe e Tesseract para cobrir comportamento, regressões visuais, acessibilidade e leitura do material renderizado.
+
+## Limites atuais do backend
+
+O servidor foi concebido para uso individual no computador do usuário e não deve ser exposto diretamente à internet. Uma versão online exigirá autenticação, autorização, banco de dados, armazenamento isolado, filas de renderização, limites de uso, observabilidade e uma infraestrutura de segurança própria.

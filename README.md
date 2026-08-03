@@ -28,6 +28,31 @@ A Bancada de Conteúdo conecta geração e acabamento em um único fluxo local:
 - Temas claro e escuro, onboarding e projeto demonstrativo seguro.
 - Execução local usando o navegador já instalado no computador.
 
+## Tecnologias utilizadas
+
+### Frontend
+
+- **JavaScript, HTML5 e CSS3** para interface e composição visual dos carrosséis.
+- **React 19** para biblioteca, navegação, editor e atualização dos estados da interface.
+- **Vite** para desenvolvimento e geração do frontend distribuível.
+- **Fabric.js e Moveable** para seleção, movimentação e transformação visual dos elementos.
+
+### Backend local
+
+- **Node.js com módulos ESM** para servidor, API local e orquestração do fluxo.
+- **Sistema de arquivos local** como fonte dos projetos, catálogos, ajustes, histórico e backups.
+- **Busboy** para recebimento de arquivos e pastas importadas.
+- **fflate** para leitura e geração de arquivos compactados.
+- Rotas locais para importação, catálogo, edição, renderização, exportação e abertura segura da pasta de origem.
+
+### Renderização e qualidade
+
+- **Playwright** para renderização fiel no navegador e automação dos testes de interface.
+- **Sharp** para processamento e validação de imagens.
+- **Node Test Runner, Pixelmatch, Axe e Tesseract** para testes funcionais, regressão visual, acessibilidade e leitura de conteúdo renderizado.
+
+Esta versão é local e não utiliza banco de dados remoto, autenticação de usuários ou infraestrutura em nuvem.
+
 ![Organização dos slides](media/project-slides.png)
 
 ## Documentação
@@ -48,4 +73,3 @@ O projeto está em fase de **piloto local**. A experiência principal já é fun
 ## Direitos
 
 Documentação e identidade apresentadas somente para portfólio e registro do processo. Consulte [LICENSE.md](LICENSE.md).
-
